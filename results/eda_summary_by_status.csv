@@ -1,0 +1,3 @@
+event_label,n,median_time,iqr_time,mean_age,sd_age,median_ph_ecog
+Censored,63,284,207,60.3,9.7,1
+Event (Observed),165,226,252,63.3,8.7,1

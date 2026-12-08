@@ -1,9 +1,24 @@
-# Pharmacogenomics & Drug Response Modeling
+# Pharmacogenomics & Cohort Risk Modeling in R
 
-Reproducible R pipeline for ingesting public cancer pharmacogenomics/omics data, auditing sample and feature quality, and evaluating cross-validated drug-response or biomarker models.
+Reproducible R pipeline for cohort quality control, exploratory outcome analysis, and leakage-aware cross-validated risk modeling.
 
-## Planned Pipeline
+## Repository Structure
 
-* `scripts/00_fetch_and_qc.R` — Downloads/verifies external public pharmacogenomics or transcriptomic tables, logs dimensions and missingness, and writes QC summaries to `results/`.
-* `scripts/01_sensitivity_and_eda.R` — Summarizes drug potency/sensitivity distributions and lineage/subtype structure.
-* `scripts/02_biomarker_cv_model.R` — Evaluates regularized regression/classification models with fold-isolated preprocessing and cross-validation.
+* `scripts/00_fetch_and_qc.R` — Snapshots the NCCTG lung cohort (`survival::lung`), audits column missingness and data types, and exports `results/qc_column_audit.csv`, `results/qc_cohort_overview.csv`, and `results/qc_missingness_audit.png`.
+* `scripts/01_eda_and_cv_risk_model.R` — Summarizes cohort survival/event distributions and evaluates 5-fold cross-validated Ridge and Lasso logistic models against a prevalence baseline using fold-isolated imputation and standardization, exporting `results/eda_summary_by_status.csv`, `results/eda_time_by_status_sex.png`, `results/cv_risk_model_metrics.csv`, and `results/cv_risk_model_accuracy.png`.
+
+## Key Figures
+
+### Missingness Audit
+![Missingness Audit](results/qc_missingness_audit.png)
+
+### Follow-Up Time by Status & Sex
+![Follow-Up Time](results/eda_time_by_status_sex.png)
+
+### 5-Fold Cross-Validation Benchmark
+![CV Benchmark](results/cv_risk_model_accuracy.png)
+
+## How to Run Locally
+
+    Rscript scripts/00_fetch_and_qc.R
+    Rscript scripts/01_eda_and_cv_risk_model.R

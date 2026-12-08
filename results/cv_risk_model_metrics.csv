@@ -1,0 +1,4 @@
+model,n_subjects,cv_folds,oof_accuracy,brier_score
+Prevalence Baseline,228,5,0.7237,0.2
+Ridge Logistic (alpha = 0),228,5,0.7325,0.1877
+Lasso Logistic (alpha = 1),228,5,0.7281,0.1883
