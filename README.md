@@ -1,6 +1,6 @@
 # Pharmacogenomics & Cohort Risk Modeling in R
 
-Reproducible R pipeline for cohort quality control, exploratory outcome analysis, leakage-aware cross-validated risk modeling, Cox proportional hazards concordance, bootstrap feature stability, Kaplan-Meier survival analysis, probability calibration checks, and empirical permutation testing.
+Reproducible R pipeline for cohort quality control, exploratory outcome analysis, leakage-aware cross-validated risk modeling, Cox proportional hazards concordance, bootstrap feature stability, Kaplan-Meier survival analysis, probability calibration checks, empirical permutation testing, and pharmacogenomic `pIC50` biomarker modeling.
 
 ## Repository Structure
 
@@ -12,6 +12,7 @@ Reproducible R pipeline for cohort quality control, exploratory outcome analysis
 * `scripts/04_kaplan_meier_and_logrank.R` — Computes Kaplan-Meier survival curves and log-rank test statistics stratified by baseline ECOG performance group, exporting `results/km_ecog_median_survival.csv`, `results/km_ecog_logrank_test.csv`, and `results/km_survival_by_ecog.png`.
 * `scripts/05_calibration_and_brier.R` — Assesses out-of-fold predicted probability calibration across risk quartiles for Ridge and Lasso logistic models, exporting `results/calibration_quartiles.csv`, `results/calibration_summary.csv`, and `results/calibration_quartiles_plot.png`.
 * `scripts/06_permutation_null_benchmark.R` — Runs label-permutation testing across 5-fold cross-validation to compare observed Lasso accuracy against an empirical null distribution, exporting `results/permutation_null_summary.csv`, `results/permutation_null_distribution.csv`, and `results/permutation_null_histogram.png`.
+* `scripts/07_drug_response_biomarker_model.R` — Simulates multi-concentration dose-response curves and benchmarks 5-fold cross-validated Ridge and Lasso regression predicting `pIC50` potency from biomarker and clinical covariates, exporting `results/drug_response_sample_curves.csv`, `results/drug_response_sample_curves.png`, `results/drug_response_cv_metrics.csv`, and `results/drug_response_cv_rmse.png`.
 
 ## Key Figures
 
@@ -38,6 +39,10 @@ Reproducible R pipeline for cohort quality control, exploratory outcome analysis
 
 ### Permutation Null Distribution
 ![Permutation Null](results/permutation_null_histogram.png)
+
+### Dose-Response Curves & pIC50 Biomarker Benchmark
+![Dose-Response Curves](results/drug_response_sample_curves.png)
+![pIC50 CV RMSE](results/drug_response_cv_rmse.png)
 
 ## How to Run Locally
 

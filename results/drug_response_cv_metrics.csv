@@ -1,0 +1,4 @@
+model,n_cell_lines,n_features,oof_rmse_pic50,oof_r2
+Mean Baseline,180,63,1.0171,-0.0221
+Ridge Regression (alpha = 0),180,63,0.5404,0.7114
+Lasso Regression (alpha = 1),180,63,0.4574,0.7933

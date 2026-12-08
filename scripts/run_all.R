@@ -5,7 +5,8 @@ pipeline_scripts <- c(
   "scripts/03_calibration_and_bootstrap.R",
   "scripts/04_kaplan_meier_and_logrank.R",
   "scripts/05_calibration_and_brier.R",
-  "scripts/06_permutation_null_benchmark.R"
+  "scripts/06_permutation_null_benchmark.R",
+  "scripts/07_drug_response_biomarker_model.R"
 )
 
 for (scr in pipeline_scripts) {
