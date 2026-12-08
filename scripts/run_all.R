@@ -7,7 +7,8 @@ pipeline_scripts <- c(
   "scripts/05_calibration_and_brier.R",
   "scripts/06_permutation_null_benchmark.R",
   "scripts/07_drug_response_biomarker_model.R",
-  "scripts/08_subgroup_stratified_cox_and_forest.R"
+  "scripts/08_subgroup_stratified_cox_and_forest.R",
+  "scripts/09_classification_threshold_audit.R"
 )
 
 for (scr in pipeline_scripts) {
