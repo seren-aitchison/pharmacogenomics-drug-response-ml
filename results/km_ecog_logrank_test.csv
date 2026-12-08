@@ -1,0 +1,2 @@
+comparison,n_subjects,n_events,chisq,df,p_value
+ECOG 0-1 vs ECOG 2+,227,164,15.9641,1,6.456e-5
