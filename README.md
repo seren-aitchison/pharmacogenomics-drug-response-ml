@@ -1,49 +1,32 @@
 # Pharmacogenomics & Cohort Risk Modeling in R
 
-Reproducible R pipeline for cohort quality control, exploratory outcome analysis, leakage-aware cross-validated risk modeling, Cox proportional hazards concordance, bootstrap feature stability, Kaplan-Meier survival analysis, probability calibration checks, empirical permutation testing, and pharmacogenomic `pIC50` biomarker modeling.
+Reproducible R pipeline bridging **clinical survival & risk modeling** (`survival::lung`) with **pharmacogenomic dose-response and `pIC50` potency prediction**. Emphasizes fold-isolated preprocessing, survival concordance, calibration, empirical null permutation testing, subgroup hazard ratios, and decision-threshold auditing.
 
-## Repository Structure
+## Scientific Focus & Key Takeaways
 
-* `scripts/run_all.R` — Executes all pipeline scripts sequentially with timing and failure checks.
-* `scripts/00_fetch_and_qc.R` — Snapshots the NCCTG lung cohort (`survival::lung`), audits column missingness and data types, and exports `results/qc_column_audit.csv`, `results/qc_cohort_overview.csv`, and `results/qc_missingness_audit.png`.
-* `scripts/01_eda_and_cv_risk_model.R` — Summarizes cohort survival/event distributions and evaluates 5-fold cross-validated Ridge and Lasso logistic models against a prevalence baseline using fold-isolated imputation and standardization, exporting `results/eda_summary_by_status.csv`, `results/eda_time_by_status_sex.png`, `results/cv_risk_model_metrics.csv`, and `results/cv_risk_model_accuracy.png`.
-* `scripts/02_survival_cox_benchmark.R` — Fits univariable and multivariable Cox proportional hazards models inside 5-fold cross-validation and evaluates out-of-fold Harrell's C-index, exporting `results/cv_survival_concordance.csv` and `results/cv_survival_concordance.png`.
-* `scripts/03_calibration_and_bootstrap.R` — Evaluates bootstrap selection stability across 100 resamples for regularized Lasso logistic covariates, exporting `results/bootstrap_lasso_stability.csv` and `results/bootstrap_lasso_stability.png`.
-* `scripts/04_kaplan_meier_and_logrank.R` — Computes Kaplan-Meier survival curves and log-rank test statistics stratified by baseline ECOG performance group, exporting `results/km_ecog_median_survival.csv`, `results/km_ecog_logrank_test.csv`, and `results/km_survival_by_ecog.png`.
-* `scripts/05_calibration_and_brier.R` — Assesses out-of-fold predicted probability calibration across risk quartiles for Ridge and Lasso logistic models, exporting `results/calibration_quartiles.csv`, `results/calibration_summary.csv`, and `results/calibration_quartiles_plot.png`.
-* `scripts/06_permutation_null_benchmark.R` — Runs label-permutation testing across 5-fold cross-validation to compare observed Lasso accuracy against an empirical null distribution, exporting `results/permutation_null_summary.csv`, `results/permutation_null_distribution.csv`, and `results/permutation_null_histogram.png`.
-* `scripts/07_drug_response_biomarker_model.R` — Simulates multi-concentration dose-response curves and benchmarks 5-fold cross-validated Ridge and Lasso regression predicting `pIC50` potency from biomarker and clinical covariates, exporting `results/drug_response_sample_curves.csv`, `results/drug_response_sample_curves.png`, `results/drug_response_cv_metrics.csv`, and `results/drug_response_cv_rmse.png`.
+* **Leakage-Safe Risk & Survival Modeling:** Missing-value imputation and feature standardization are fit strictly within cross-validation training folds when benchmarking regularized logistic models, Cox proportional hazards (`C-index`), and bootstrap predictor stability.
+* **Calibration, Null Testing & Threshold Trade-Offs:** Out-of-fold quartile calibration checks probability reliability, label-permutation testing benchmarks observed accuracy against an empirical null distribution, and threshold sweeps (`0.30–0.70`) expose precision/recall and net-benefit trade-offs across clinical cutoffs.
+* **Subgroup & Pharmacogenomic Extensions:** Multivariable and sex-stratified Cox hazard ratios compare covariate effects with 95% confidence intervals, while the `pIC50` biomarker module links multi-concentration viability curves to regularized potency prediction.
 
-## Key Figures
+## Pipeline Modules
 
-### Missingness Audit
-![Missingness Audit](results/qc_missingness_audit.png)
+* `scripts/run_all.R` — Runs all numbered scripts sequentially with timing and error checks.
+* `scripts/00_fetch_and_qc.R` — Cohort snapshot and missingness/type QC (`results/qc_column_audit.csv`, `results/qc_cohort_overview.csv`, `results/qc_missingness_audit.png`).
+* `scripts/01_eda_and_cv_risk_model.R` — Exploratory survival summaries and 5-fold CV Ridge/Lasso vs. baseline (`results/eda_summary_by_status.csv`, `results/eda_time_by_status_sex.png`, `results/cv_risk_model_metrics.csv`, `results/cv_risk_model_accuracy.png`).
+* `scripts/02_survival_cox_benchmark.R` — Out-of-fold Cox proportional hazards C-index evaluation (`results/cv_survival_concordance.csv`, `results/cv_survival_concordance.png`).
+* `scripts/03_calibration_and_bootstrap.R` — Bootstrap Lasso covariate selection frequency across 100 resamples (`results/bootstrap_lasso_stability.csv`, `results/bootstrap_lasso_stability.png`).
+* `scripts/04_kaplan_meier_and_logrank.R` — Kaplan-Meier survival curves and log-rank tests by ECOG group (`results/km_ecog_median_survival.csv`, `results/km_ecog_logrank_test.csv`, `results/km_survival_by_ecog.png`).
+* `scripts/05_calibration_and_brier.R` — Out-of-fold probability calibration by risk quartile (`results/calibration_quartiles.csv`, `results/calibration_summary.csv`, `results/calibration_quartiles_plot.png`).
+* `scripts/06_permutation_null_benchmark.R` — Label-permutation null distribution for Lasso accuracy (`results/permutation_null_summary.csv`, `results/permutation_null_distribution.csv`, `results/permutation_null_histogram.png`).
+* `scripts/07_drug_response_biomarker_model.R` — Dose-response curve generation and 5-fold CV `pIC50` regression (`results/drug_response_sample_curves.csv`, `results/drug_response_sample_curves.png`, `results/drug_response_cv_metrics.csv`, `results/drug_response_cv_rmse.png`).
+* `scripts/08_subgroup_stratified_cox_and_forest.R` — Multivariable and sex-stratified Cox hazard ratios with forest plot (`results/multivariable_cox_hazard_ratios.csv`, `results/sex_stratified_ecog_hr.csv`, `results/cox_hazard_ratios_forest.png`).
+* `scripts/09_classification_threshold_audit.R` — Threshold sensitivity and decision-curve net benefit from `0.30` to `0.70` (`results/ridge_threshold_sensitivity.csv`, `results/ridge_threshold_curves.png`).
 
-### Follow-Up Time by Status & Sex
-![Follow-Up Time](results/eda_time_by_status_sex.png)
+## Methodological Safeguards & Caveats
 
-### 5-Fold Cross-Validation Benchmark
-![CV Benchmark](results/cv_risk_model_accuracy.png)
+* Imputation, scaling, and regularization tuning run inside folds to prevent optimistic leakage.
+* Clinical survival benchmarks rely on the classic `NCCTG` lung dataset (`survival::lung`), and the `pIC50` biomarker module uses simulated screening data to demonstrate modeling and evaluation mechanics cleanly.
 
-### Out-of-Fold Cox Survival Concordance
-![Cox Concordance](results/cv_survival_concordance.png)
-
-### Bootstrap Lasso Predictor Stability
-![Bootstrap Stability](results/bootstrap_lasso_stability.png)
-
-### Kaplan-Meier Survival by ECOG Status
-![Kaplan-Meier ECOG](results/km_survival_by_ecog.png)
-
-### Out-of-Fold Probability Calibration
-![Probability Calibration](results/calibration_quartiles_plot.png)
-
-### Permutation Null Distribution
-![Permutation Null](results/permutation_null_histogram.png)
-
-### Dose-Response Curves & pIC50 Biomarker Benchmark
-![Dose-Response Curves](results/drug_response_sample_curves.png)
-![pIC50 CV RMSE](results/drug_response_cv_rmse.png)
-
-## How to Run Locally
+## Reproducibility
 
     Rscript scripts/run_all.R
