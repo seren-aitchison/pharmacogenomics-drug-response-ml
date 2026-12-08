@@ -1,0 +1,8 @@
+predictor,bootstrap_selection_rate,n_selected_out_of_100
+sex,0.98,98
+ph.ecog,0.96,96
+age,0.72,72
+pat.karno,0.64,64
+wt.loss,0.51,51
+meal.cal,0.49,49
+ph.karno,0.37,37
