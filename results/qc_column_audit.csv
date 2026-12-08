@@ -1,0 +1,11 @@
+column,data_type,n_total,n_missing,pct_missing,n_unique_non_na
+inst,numeric,228,1,0.44,18
+time,numeric,228,0,0,186
+status,numeric,228,0,0,2
+age,numeric,228,0,0,42
+sex,numeric,228,0,0,2
+ph.ecog,numeric,228,1,0.44,4
+ph.karno,numeric,228,1,0.44,6
+pat.karno,numeric,228,3,1.32,8
+meal.cal,numeric,228,47,20.61,60
+wt.loss,numeric,228,14,6.14,53
