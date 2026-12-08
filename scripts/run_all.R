@@ -3,7 +3,8 @@ pipeline_scripts <- c(
   "scripts/01_eda_and_cv_risk_model.R",
   "scripts/02_survival_cox_benchmark.R",
   "scripts/03_calibration_and_bootstrap.R",
-  "scripts/04_kaplan_meier_and_logrank.R"
+  "scripts/04_kaplan_meier_and_logrank.R",
+  "scripts/05_calibration_and_brier.R"
 )
 
 for (scr in pipeline_scripts) {

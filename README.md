@@ -1,6 +1,6 @@
 # Pharmacogenomics & Cohort Risk Modeling in R
 
-Reproducible R pipeline for cohort quality control, exploratory outcome analysis, leakage-aware cross-validated risk modeling, Cox proportional hazards concordance, bootstrap feature stability, and Kaplan-Meier survival analysis.
+Reproducible R pipeline for cohort quality control, exploratory outcome analysis, leakage-aware cross-validated risk modeling, Cox proportional hazards concordance, bootstrap feature stability, Kaplan-Meier survival analysis, and probability calibration checks.
 
 ## Repository Structure
 
@@ -10,6 +10,7 @@ Reproducible R pipeline for cohort quality control, exploratory outcome analysis
 * `scripts/02_survival_cox_benchmark.R` — Fits univariable and multivariable Cox proportional hazards models inside 5-fold cross-validation and evaluates out-of-fold Harrell's C-index, exporting `results/cv_survival_concordance.csv` and `results/cv_survival_concordance.png`.
 * `scripts/03_calibration_and_bootstrap.R` — Evaluates bootstrap selection stability across 100 resamples for regularized Lasso logistic covariates, exporting `results/bootstrap_lasso_stability.csv` and `results/bootstrap_lasso_stability.png`.
 * `scripts/04_kaplan_meier_and_logrank.R` — Computes Kaplan-Meier survival curves and log-rank test statistics stratified by baseline ECOG performance group, exporting `results/km_ecog_median_survival.csv`, `results/km_ecog_logrank_test.csv`, and `results/km_survival_by_ecog.png`.
+* `scripts/05_calibration_and_brier.R` — Assesses out-of-fold predicted probability calibration across risk quartiles for Ridge and Lasso logistic models, exporting `results/calibration_quartiles.csv`, `results/calibration_summary.csv`, and `results/calibration_quartiles_plot.png`.
 
 ## Key Figures
 
@@ -30,6 +31,9 @@ Reproducible R pipeline for cohort quality control, exploratory outcome analysis
 
 ### Kaplan-Meier Survival by ECOG Status
 ![Kaplan-Meier ECOG](results/km_survival_by_ecog.png)
+
+### Out-of-Fold Probability Calibration
+![Probability Calibration](results/calibration_quartiles_plot.png)
 
 ## How to Run Locally
 
