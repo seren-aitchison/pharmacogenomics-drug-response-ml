@@ -1,6 +1,6 @@
 # Pharmacogenomics & Cohort Risk Modeling in R
 
-Reproducible R pipeline for cohort quality control, exploratory outcome analysis, leakage-aware cross-validated risk modeling, Cox proportional hazards concordance, bootstrap feature stability, Kaplan-Meier survival analysis, and probability calibration checks.
+Reproducible R pipeline for cohort quality control, exploratory outcome analysis, leakage-aware cross-validated risk modeling, Cox proportional hazards concordance, bootstrap feature stability, Kaplan-Meier survival analysis, probability calibration checks, and empirical permutation testing.
 
 ## Repository Structure
 
@@ -11,6 +11,7 @@ Reproducible R pipeline for cohort quality control, exploratory outcome analysis
 * `scripts/03_calibration_and_bootstrap.R` — Evaluates bootstrap selection stability across 100 resamples for regularized Lasso logistic covariates, exporting `results/bootstrap_lasso_stability.csv` and `results/bootstrap_lasso_stability.png`.
 * `scripts/04_kaplan_meier_and_logrank.R` — Computes Kaplan-Meier survival curves and log-rank test statistics stratified by baseline ECOG performance group, exporting `results/km_ecog_median_survival.csv`, `results/km_ecog_logrank_test.csv`, and `results/km_survival_by_ecog.png`.
 * `scripts/05_calibration_and_brier.R` — Assesses out-of-fold predicted probability calibration across risk quartiles for Ridge and Lasso logistic models, exporting `results/calibration_quartiles.csv`, `results/calibration_summary.csv`, and `results/calibration_quartiles_plot.png`.
+* `scripts/06_permutation_null_benchmark.R` — Runs label-permutation testing across 5-fold cross-validation to compare observed Lasso accuracy against an empirical null distribution, exporting `results/permutation_null_summary.csv`, `results/permutation_null_distribution.csv`, and `results/permutation_null_histogram.png`.
 
 ## Key Figures
 
@@ -34,6 +35,9 @@ Reproducible R pipeline for cohort quality control, exploratory outcome analysis
 
 ### Out-of-Fold Probability Calibration
 ![Probability Calibration](results/calibration_quartiles_plot.png)
+
+### Permutation Null Distribution
+![Permutation Null](results/permutation_null_histogram.png)
 
 ## How to Run Locally
 

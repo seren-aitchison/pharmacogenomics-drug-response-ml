@@ -1,0 +1,2 @@
+n_subjects,n_permutations,observed_oof_accuracy,null_mean_accuracy,null_sd_accuracy,max_null_accuracy,empirical_perm_p
+228,50,0.7412,0.7233,0.0023,0.7281,0.0196
