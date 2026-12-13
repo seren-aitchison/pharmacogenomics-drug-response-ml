@@ -7,3 +7,4 @@ Description: Declares the R packages needed to run this analysis
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports: tidyverse, glmnet, survival, scales
+Suggests: testthat (>= 3.0.0)

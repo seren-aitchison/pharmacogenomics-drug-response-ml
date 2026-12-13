@@ -32,3 +32,9 @@ Reproducible R pipeline bridging **clinical survival & risk modeling** (`surviva
 ## Reproducibility
 
     Rscript scripts/run_all.R
+
+## Tests
+
+`tests/testthat/` checks the claims in this README against the regenerated `results/`: models beat their baselines, error-rate and uncertainty summaries are valid, and summary tables agree with the detailed tables they come from. CI runs these tests after every full pipeline run.
+
+    Rscript tests/run_tests.R
