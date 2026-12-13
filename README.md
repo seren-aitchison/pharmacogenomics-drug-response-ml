@@ -1,5 +1,7 @@
 # Pharmacogenomics & Cohort Risk Modeling in R
 
+[![Reproduce pipeline](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml/actions/workflows/reproduce.yml/badge.svg)](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml/actions/workflows/reproduce.yml)
+
 Reproducible R pipeline bridging **clinical survival & risk modeling** (`survival::lung`) with **pharmacogenomic dose-response and `pIC50` potency prediction**. Emphasizes fold-isolated preprocessing, survival concordance, calibration, empirical null permutation testing, subgroup hazard ratios, and decision-threshold auditing.
 
 ## Scientific Focus & Key Takeaways

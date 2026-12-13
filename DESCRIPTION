@@ -1,0 +1,9 @@
+Package: pharmacogenomicsdrugresponseml
+Title: Analysis Pipeline Dependency Manifest
+Version: 1.0.0
+Authors@R: person("Seren", "Aitchison", role = c("aut", "cre"))
+Description: Declares the R packages needed to run this analysis
+    pipeline. Not an installable package; used by continuous integration.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: tidyverse, glmnet, survival, scales

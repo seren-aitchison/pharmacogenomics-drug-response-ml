@@ -1,0 +1,42 @@
+name: Reproduce pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          dependencies: '"hard"'
+          extra-packages: any::sessioninfo
+
+      - name: Run full pipeline
+        run: Rscript scripts/run_all.R
+
+      - name: Record session info
+        run: Rscript -e 'sessioninfo::session_info()'
+
+      - name: Report differences from committed results
+        run: |
+          git status --short -- results/
+          git diff --stat -- results/ || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/
