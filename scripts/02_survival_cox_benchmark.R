@@ -38,8 +38,8 @@ for (f in seq_len(k_folds)) {
   oof_risk_multivar[folds == f] <- as.numeric(predict(fit_multi, newdata = te, type = "lp"))
 }
 
-c_uni <- concordance(Surv(surv_df$time, surv_df$event) ~ oof_risk_univar)$concordance
-c_multi <- concordance(Surv(surv_df$time, surv_df$event) ~ oof_risk_multivar)$concordance
+c_uni <- concordance(Surv(surv_df$time, surv_df$event) ~ oof_risk_univar, reverse = TRUE)$concordance
+c_multi <- concordance(Surv(surv_df$time, surv_df$event) ~ oof_risk_multivar, reverse = TRUE)$concordance
 
 cox_tbl <- tibble(
   model = c("Univariable Cox (ECOG Performance)", "Multivariable Cox (Clinical + Performance)"),
